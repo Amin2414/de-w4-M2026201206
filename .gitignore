@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv*/
+.env
+.pytest_cache/
+
+# DuckDB faylı və silver parquet törəmə datadır — bronze-dan yenidən qurulur
+data/gold.duckdb
+data/gold.duckdb.wal
+data/silver/
+
+# Airflow-un öz metadata bazası və logları repo-ya düşmür
+airflow_home/
+logs/*.log.*
+logs/airflow/

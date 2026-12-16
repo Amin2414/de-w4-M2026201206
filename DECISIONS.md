@@ -19,8 +19,9 @@ sorğu × 7 gün = 49 sorğuda bu, təxminən hər 2-ci backfill-də bir uğursu
 gözləmə yaradır və Airflow task-ını vaxtından çox saxlayır — 16 saniyə tavan kifayətdir,
 çünki 429 üçün serverin özü `Retry-After: 2` verir.
 
-**Nəticə (logdan).** 9 run-da 108 sorğunun 23-ü 429/503 olub, hamısı təkrar cəhdlə
-düzəlib; ən uzun tək gözləmə **2.99 san**, heç bir səhifə itməyib.
+**Nəticə (logdan).** 15 run-da 125 sorğunun 20-si 429/503 olub (8×429, 12×503),
+hamısı təkrar cəhdlə düzəlib; ən uzun tək gözləmə **2.95 san** (2026-11-02),
+105 səhifənin hamısı 200 ilə alınıb, heç bir səhifə itməyib.
 
 ---
 
@@ -95,6 +96,15 @@ emalı cron-un işi deyil.
 məhz keçmiş intervalların avtomatik yaradılmasıdır; 7 əl triggeri tarixçəni
 "run" kimi deyil, "təsadüfi işə salmalar" kimi göstərir.
 
+**Əlavə qərar: `end_date=2026-11-07 23:59:59`.** `catchup=True` və açıq `end_date`
+olmadan DAG-ı aktivləşdirmək 2026-11-01-dən bu günə qədər **46 run** yaradır
+(sınaqda məhz belə oldu: 30 run icra olundu, sonra dayandırıldı). Tapşırığın
+pəncərəsi 7 gündür, ona görə pəncərə `end_date` ilə bağlandı və backfill
+`airflow backfill create --from-date 2026-11-01 --to-date 2026-11-07` ilə
+**açıq şəkildə** yaradıldı: 7 run, hamısı `backfill` tipli.
+Rədd edildi: yalnız pəncərəsiz `catchup=True` — nəzarətsiz 46 run həm API-yə
+artıq yük verir, həm də "hansı run tapşırığa aiddir?" sualını bulanıqlaşdırır.
+
 ---
 
 ## 6. Airflow-un icra mühiti: WSL2 (Linux), native Windows yox
@@ -148,7 +158,24 @@ bu sətirlərdən hesablayır.
 **Rədd edildi: hər run üçün ayrı fayl** (`runs/2026-11-01T09-11.log`). Hesabat üçün
 "cəmi neçə 429 oldu?" sualına cavab vermək üçün onlarla faylı birləşdirmək lazım
 gələrdi; tək fayl `grep`/`Select-String` ilə birbaşa cavab verir. Faylın ölçüsü
-9 run üçün ~40 KB-dır — problem deyil.
+15 run və 223 sətir üçün ~28 KB-dır — problem deyil.
 
 **Rədd edildi: `print`.** Səviyyə, vaxt və mənbə olmur; task logunda hansı sətrin
 hansı run-a aid olduğu bilinmir.
+
+---
+
+## 10. Hər Airflow task-ı öz `setup_logging()` çağırışını edir
+
+**Seçildi.** `extract`, `transform` və `load` task-larının hər biri
+`setup_logging(settings)` çağırır. Səbəb: Airflow hər task-ı **ayrı prosesdə**
+icra edir, yəni `pipeline.py`-də bir dəfə konfiqurasiya etmək kifayət etmir.
+İlk sınaqda yalnız `extract`-da çağırılmışdı və nəticə göz qabağında idi:
+`logs/pipeline.log` faylında `EXTRACT` sətirləri var, `TRANSFORM`/`LOAD` sətirləri
+isə yox — onlar yalnız task-ın öz stdout-una düşürdü.
+
+**Rədd edildi: yalnız Airflow-un task loqu ilə kifayətlənmək.** Airflow 3 task
+loqlarını JSON sətirləri kimi yazır (`{"timestamp":…,"event":…}`); hesabat
+rəqəmlərini çıxarmaq və `grep` etmək üçün əlverişsizdir. Tək `pipeline.log`
+həm CLI, həm Airflow run-ları üçün eyni formatı saxlayır.
+

@@ -102,32 +102,6 @@
 2026-12-16 09:17:03,904 INFO    w4.load      LOAD day=2026-11-06 before_day=0 after_day=5 before_total=25 after_total=30 file=C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\data\silver\day=2026-11-06\readings.parquet
 2026-12-16 09:17:03,904 INFO    w4.pipeline  METRIKA day=2026-11-06 requests=8 http200=7 http429=0 http503=1 http5xx_other=0 conn_errors=0 retries=1 pages=7 total_wait_s=1.71 max_wait_s=1.71
 2026-12-16 09:17:03,904 INFO    w4.pipeline  RUN bitdi day=2026-11-06 pages=7 bronze_rows=120 silver_rows=120 gold_rows=5 gold_total=30 duration_s=18.35
-2026-12-16 09:17:03,904 INFO    w4.pipeline  RUN başladı day=2026-11-07 api=http://localhost:8000/v1/readings max_tries=6 timeout=5.0s page_size=20
-2026-12-16 09:17:05,950 WARNING w4.http      HTTP day=2026-11-07 page=1 attempt=1/6 status=503 retry_after=- wait_s=1.30
-2026-12-16 09:17:09,311 INFO    w4.extract   EXTRACT day=2026-11-07 page=1 items=20
-2026-12-16 09:17:11,352 WARNING w4.http      HTTP day=2026-11-07 page=2 attempt=1/6 status=503 retry_after=- wait_s=1.11
-2026-12-16 09:17:14,480 INFO    w4.extract   EXTRACT day=2026-11-07 page=2 items=20
-2026-12-16 09:17:16,532 INFO    w4.extract   EXTRACT day=2026-11-07 page=3 items=20
-2026-12-16 09:17:18,569 INFO    w4.extract   EXTRACT day=2026-11-07 page=4 items=20
-2026-12-16 09:17:20,614 INFO    w4.extract   EXTRACT day=2026-11-07 page=5 items=20
-2026-12-16 09:17:22,670 INFO    w4.extract   EXTRACT day=2026-11-07 page=6 items=20
-2026-12-16 09:17:24,709 INFO    w4.extract   EXTRACT day=2026-11-07 page=7 items=0
-2026-12-16 09:17:24,713 INFO    w4.extract   EXTRACT day=2026-11-07 bitdi: pages=7 rows=120 city=Quba dir=C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\data\bronze\2026-11-07
-2026-12-16 09:17:24,826 INFO    w4.transform TRANSFORM day=2026-11-07 bronze_pages=7 bronze_rows=120
-2026-12-16 09:17:24,866 INFO    w4.transform TRANSFORM day=2026-11-07 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\data\silver\day=2026-11-07\readings.parquet
-2026-12-16 09:17:25,166 ERROR   w4.pipeline  RUN uğursuz day=2026-11-07 requests=9 retries=2
-Traceback (most recent call last):
-  File "C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\src\pipeline.py", line 42, in run
-    loaded = load_day(day, settings)
-             ^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\src\load.py", line 77, in load_day
-    con = connect(settings)
-          ^^^^^^^^^^^^^^^^^
-  File "C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\src\load.py", line 52, in connect
-    con = duckdb.connect(settings.db_path)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_duckdb.IOException: IO Error: Cannot open file "C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\data\gold.duckdb": The process cannot access the file because it is being used by another process.
-
 2026-12-16 09:18:16,392 INFO    w4.pipeline  RUN başladı day=2026-11-07 api=http://localhost:8000/v1/readings max_tries=6 timeout=5.0s page_size=20
 2026-12-16 09:18:18,443 INFO    w4.extract   EXTRACT day=2026-11-07 page=1 items=20
 2026-12-16 09:18:20,475 INFO    w4.extract   EXTRACT day=2026-11-07 page=2 items=20
@@ -145,3 +119,105 @@ _duckdb.IOException: IO Error: Cannot open file "C:\Users\Amin\Desktop\hefte4\de
 2026-12-16 09:18:42,491 INFO    w4.load      LOAD day=2026-11-07 before_day=0 after_day=5 before_total=30 after_total=35 file=C:\Users\Amin\Desktop\hefte4\de-w4-M2026201206\data\silver\day=2026-11-07\readings.parquet
 2026-12-16 09:18:42,491 INFO    w4.pipeline  METRIKA day=2026-11-07 requests=10 http200=7 http429=2 http503=1 http5xx_other=0 conn_errors=0 retries=3 pages=7 total_wait_s=5.47 max_wait_s=2.11
 2026-12-16 09:18:42,491 INFO    w4.pipeline  RUN bitdi day=2026-11-07 pages=7 bronze_rows=120 silver_rows=120 gold_rows=5 gold_total=35 duration_s=26.11
+2026-12-16 14:13:08,425 INFO    w4.pipeline  RUN başladı day=2026-11-01 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:08,462 WARNING w4.http      HTTP day=2026-11-01 page=1 attempt=1/6 status=429 retry_after=2 wait_s=2.82
+2026-12-16 14:13:11,296 INFO    w4.extract   EXTRACT day=2026-11-01 page=1 items=20
+2026-12-16 14:13:11,316 INFO    w4.extract   EXTRACT day=2026-11-01 page=2 items=20
+2026-12-16 14:13:11,329 INFO    w4.extract   EXTRACT day=2026-11-01 page=3 items=20
+2026-12-16 14:13:11,339 INFO    w4.extract   EXTRACT day=2026-11-01 page=4 items=20
+2026-12-16 14:13:11,347 INFO    w4.extract   EXTRACT day=2026-11-01 page=5 items=20
+2026-12-16 14:13:11,355 INFO    w4.extract   EXTRACT day=2026-11-01 page=6 items=20
+2026-12-16 14:13:11,362 INFO    w4.extract   EXTRACT day=2026-11-01 page=7 items=0
+2026-12-16 14:13:11,374 INFO    w4.extract   EXTRACT day=2026-11-01 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-01
+2026-12-16 14:13:11,376 INFO    w4.pipeline  METRIKA day=2026-11-01 requests=8 http200=7 http429=1 http503=0 http5xx_other=0 conn_errors=0 retries=1 pages=7 total_wait_s=2.82 max_wait_s=2.82
+2026-12-16 14:13:13,267 INFO    w4.transform TRANSFORM day=2026-11-01 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:13,354 INFO    w4.transform TRANSFORM day=2026-11-01 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-01/readings.parquet
+2026-12-16 14:13:14,867 INFO    w4.load      LOAD day=2026-11-01 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-01/readings.parquet
+2026-12-16 14:13:16,647 INFO    w4.pipeline  RUN başladı day=2026-11-02 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:16,673 INFO    w4.extract   EXTRACT day=2026-11-02 page=1 items=20
+2026-12-16 14:13:16,682 WARNING w4.http      HTTP day=2026-11-02 page=2 attempt=1/6 status=503 retry_after=- wait_s=1.27
+2026-12-16 14:13:17,964 INFO    w4.extract   EXTRACT day=2026-11-02 page=2 items=20
+2026-12-16 14:13:17,983 INFO    w4.extract   EXTRACT day=2026-11-02 page=3 items=20
+2026-12-16 14:13:17,993 WARNING w4.http      HTTP day=2026-11-02 page=4 attempt=1/6 status=429 retry_after=2 wait_s=2.95
+2026-12-16 14:13:20,943 INFO    w4.extract   EXTRACT day=2026-11-02 page=4 items=20
+2026-12-16 14:13:20,953 INFO    w4.extract   EXTRACT day=2026-11-02 page=5 items=20
+2026-12-16 14:13:20,961 INFO    w4.extract   EXTRACT day=2026-11-02 page=6 items=20
+2026-12-16 14:13:20,968 WARNING w4.http      HTTP day=2026-11-02 page=7 attempt=1/6 status=503 retry_after=- wait_s=1.32
+2026-12-16 14:13:22,290 INFO    w4.extract   EXTRACT day=2026-11-02 page=7 items=0
+2026-12-16 14:13:22,314 INFO    w4.extract   EXTRACT day=2026-11-02 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-02
+2026-12-16 14:13:22,322 INFO    w4.pipeline  METRIKA day=2026-11-02 requests=10 http200=7 http429=1 http503=2 http5xx_other=0 conn_errors=0 retries=3 pages=7 total_wait_s=5.54 max_wait_s=2.95
+2026-12-16 14:13:23,615 INFO    w4.transform TRANSFORM day=2026-11-02 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:23,667 INFO    w4.transform TRANSFORM day=2026-11-02 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-02/readings.parquet
+2026-12-16 14:13:24,759 INFO    w4.load      LOAD day=2026-11-02 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-02/readings.parquet
+2026-12-16 14:13:26,724 INFO    w4.pipeline  RUN başladı day=2026-11-03 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:26,746 INFO    w4.extract   EXTRACT day=2026-11-03 page=1 items=20
+2026-12-16 14:13:26,753 INFO    w4.extract   EXTRACT day=2026-11-03 page=2 items=20
+2026-12-16 14:13:26,761 INFO    w4.extract   EXTRACT day=2026-11-03 page=3 items=20
+2026-12-16 14:13:26,769 INFO    w4.extract   EXTRACT day=2026-11-03 page=4 items=20
+2026-12-16 14:13:26,776 INFO    w4.extract   EXTRACT day=2026-11-03 page=5 items=20
+2026-12-16 14:13:26,782 WARNING w4.http      HTTP day=2026-11-03 page=6 attempt=1/6 status=503 retry_after=- wait_s=1.01
+2026-12-16 14:13:27,791 INFO    w4.extract   EXTRACT day=2026-11-03 page=6 items=20
+2026-12-16 14:13:27,801 INFO    w4.extract   EXTRACT day=2026-11-03 page=7 items=0
+2026-12-16 14:13:27,809 INFO    w4.extract   EXTRACT day=2026-11-03 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-03
+2026-12-16 14:13:27,810 INFO    w4.pipeline  METRIKA day=2026-11-03 requests=8 http200=7 http429=0 http503=1 http5xx_other=0 conn_errors=0 retries=1 pages=7 total_wait_s=1.01 max_wait_s=1.01
+2026-12-16 14:13:29,213 INFO    w4.transform TRANSFORM day=2026-11-03 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:29,269 INFO    w4.transform TRANSFORM day=2026-11-03 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-03/readings.parquet
+2026-12-16 14:13:30,043 INFO    w4.load      LOAD day=2026-11-03 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-03/readings.parquet
+2026-12-16 14:13:31,813 INFO    w4.pipeline  RUN başladı day=2026-11-04 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:31,840 WARNING w4.http      HTTP day=2026-11-04 page=1 attempt=1/6 status=503 retry_after=- wait_s=1.01
+2026-12-16 14:13:32,855 INFO    w4.extract   EXTRACT day=2026-11-04 page=1 items=20
+2026-12-16 14:13:32,864 INFO    w4.extract   EXTRACT day=2026-11-04 page=2 items=20
+2026-12-16 14:13:32,876 INFO    w4.extract   EXTRACT day=2026-11-04 page=3 items=20
+2026-12-16 14:13:32,888 INFO    w4.extract   EXTRACT day=2026-11-04 page=4 items=20
+2026-12-16 14:13:32,896 INFO    w4.extract   EXTRACT day=2026-11-04 page=5 items=20
+2026-12-16 14:13:32,911 INFO    w4.extract   EXTRACT day=2026-11-04 page=6 items=20
+2026-12-16 14:13:32,924 INFO    w4.extract   EXTRACT day=2026-11-04 page=7 items=0
+2026-12-16 14:13:32,939 INFO    w4.extract   EXTRACT day=2026-11-04 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-04
+2026-12-16 14:13:32,943 INFO    w4.pipeline  METRIKA day=2026-11-04 requests=8 http200=7 http429=0 http503=1 http5xx_other=0 conn_errors=0 retries=1 pages=7 total_wait_s=1.01 max_wait_s=1.01
+2026-12-16 14:13:34,309 INFO    w4.transform TRANSFORM day=2026-11-04 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:34,396 INFO    w4.transform TRANSFORM day=2026-11-04 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-04/readings.parquet
+2026-12-16 14:13:34,958 INFO    w4.load      LOAD day=2026-11-04 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-04/readings.parquet
+2026-12-16 14:13:36,964 INFO    w4.pipeline  RUN başladı day=2026-11-05 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:37,015 INFO    w4.extract   EXTRACT day=2026-11-05 page=1 items=20
+2026-12-16 14:13:37,032 INFO    w4.extract   EXTRACT day=2026-11-05 page=2 items=20
+2026-12-16 14:13:37,049 INFO    w4.extract   EXTRACT day=2026-11-05 page=3 items=20
+2026-12-16 14:13:37,064 INFO    w4.extract   EXTRACT day=2026-11-05 page=4 items=20
+2026-12-16 14:13:37,076 INFO    w4.extract   EXTRACT day=2026-11-05 page=5 items=20
+2026-12-16 14:13:37,086 INFO    w4.extract   EXTRACT day=2026-11-05 page=6 items=20
+2026-12-16 14:13:37,097 INFO    w4.extract   EXTRACT day=2026-11-05 page=7 items=0
+2026-12-16 14:13:37,113 INFO    w4.extract   EXTRACT day=2026-11-05 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-05
+2026-12-16 14:13:37,114 INFO    w4.pipeline  METRIKA day=2026-11-05 requests=7 http200=7 http429=0 http503=0 http5xx_other=0 conn_errors=0 retries=0 pages=7 total_wait_s=0.00 max_wait_s=0.00
+2026-12-16 14:13:38,896 INFO    w4.transform TRANSFORM day=2026-11-05 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:38,973 INFO    w4.transform TRANSFORM day=2026-11-05 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-05/readings.parquet
+2026-12-16 14:13:39,627 INFO    w4.load      LOAD day=2026-11-05 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-05/readings.parquet
+2026-12-16 14:13:41,487 INFO    w4.pipeline  RUN başladı day=2026-11-06 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:41,516 WARNING w4.http      HTTP day=2026-11-06 page=1 attempt=1/6 status=503 retry_after=- wait_s=1.63
+2026-12-16 14:13:43,147 WARNING w4.http      HTTP day=2026-11-06 page=1 attempt=2/6 status=429 retry_after=2 wait_s=2.33
+2026-12-16 14:13:45,485 INFO    w4.extract   EXTRACT day=2026-11-06 page=1 items=20
+2026-12-16 14:13:45,498 INFO    w4.extract   EXTRACT day=2026-11-06 page=2 items=20
+2026-12-16 14:13:45,511 INFO    w4.extract   EXTRACT day=2026-11-06 page=3 items=20
+2026-12-16 14:13:45,521 INFO    w4.extract   EXTRACT day=2026-11-06 page=4 items=20
+2026-12-16 14:13:45,529 INFO    w4.extract   EXTRACT day=2026-11-06 page=5 items=20
+2026-12-16 14:13:45,537 WARNING w4.http      HTTP day=2026-11-06 page=6 attempt=1/6 status=503 retry_after=- wait_s=1.38
+2026-12-16 14:13:46,927 INFO    w4.extract   EXTRACT day=2026-11-06 page=6 items=20
+2026-12-16 14:13:46,946 WARNING w4.http      HTTP day=2026-11-06 page=7 attempt=1/6 status=429 retry_after=2 wait_s=2.93
+2026-12-16 14:13:49,879 INFO    w4.extract   EXTRACT day=2026-11-06 page=7 items=0
+2026-12-16 14:13:49,901 INFO    w4.extract   EXTRACT day=2026-11-06 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-06
+2026-12-16 14:13:49,902 INFO    w4.pipeline  METRIKA day=2026-11-06 requests=11 http200=7 http429=2 http503=2 http5xx_other=0 conn_errors=0 retries=4 pages=7 total_wait_s=8.27 max_wait_s=2.93
+2026-12-16 14:13:51,636 INFO    w4.transform TRANSFORM day=2026-11-06 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:51,698 INFO    w4.transform TRANSFORM day=2026-11-06 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-06/readings.parquet
+2026-12-16 14:13:52,647 INFO    w4.load      LOAD day=2026-11-06 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-06/readings.parquet
+2026-12-16 14:13:53,864 INFO    w4.pipeline  RUN başladı day=2026-11-07 mənbə=airflow api=http://localhost:8000/v1/readings max_tries=6
+2026-12-16 14:13:53,887 INFO    w4.extract   EXTRACT day=2026-11-07 page=1 items=20
+2026-12-16 14:13:53,895 INFO    w4.extract   EXTRACT day=2026-11-07 page=2 items=20
+2026-12-16 14:13:53,903 INFO    w4.extract   EXTRACT day=2026-11-07 page=3 items=20
+2026-12-16 14:13:53,912 INFO    w4.extract   EXTRACT day=2026-11-07 page=4 items=20
+2026-12-16 14:13:53,921 INFO    w4.extract   EXTRACT day=2026-11-07 page=5 items=20
+2026-12-16 14:13:53,932 WARNING w4.http      HTTP day=2026-11-07 page=6 attempt=1/6 status=503 retry_after=- wait_s=1.42
+2026-12-16 14:13:55,359 INFO    w4.extract   EXTRACT day=2026-11-07 page=6 items=20
+2026-12-16 14:13:55,371 INFO    w4.extract   EXTRACT day=2026-11-07 page=7 items=0
+2026-12-16 14:13:55,386 INFO    w4.extract   EXTRACT day=2026-11-07 bitdi: pages=7 rows=120 city=Quba dir=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/bronze/2026-11-07
+2026-12-16 14:13:55,387 INFO    w4.pipeline  METRIKA day=2026-11-07 requests=8 http200=7 http429=0 http503=1 http5xx_other=0 conn_errors=0 retries=1 pages=7 total_wait_s=1.42 max_wait_s=1.42
+2026-12-16 14:13:56,227 INFO    w4.transform TRANSFORM day=2026-11-07 bronze_pages=7 bronze_rows=120
+2026-12-16 14:13:56,277 INFO    w4.transform TRANSFORM day=2026-11-07 bitdi: rows=120 duplicates_dropped=0 sensors=5 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-07/readings.parquet
+2026-12-16 14:13:57,015 INFO    w4.load      LOAD day=2026-11-07 before_day=5 after_day=5 before_total=35 after_total=35 file=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/data/silver/day=2026-11-07/readings.parquet

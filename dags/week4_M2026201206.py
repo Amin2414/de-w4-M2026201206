@@ -37,6 +37,11 @@ STUDENT_ID = "M2026201206"
     description="Həftə 4 — etibarsız API → bronze → silver → gold (idempotent upsert)",
     schedule="@daily",
     start_date=datetime(2026, 11, 1),
+    # Tapşırığın pəncərəsi 2026-11-01 … 2026-11-07-dir. `end_date` olmasa,
+    # catchup=True DAG açılan kimi bu günə qədər bütün günləri (40+ run)
+    # avtomatik yaradır — backfill isə yalnız 7 günü əhatə etməlidir.
+    # 23:59:59 yazılır ki, 2026-11-08 üçün run yaranmasın (run_after <= end_date).
+    end_date=datetime(2026, 11, 7, 23, 59, 59),
     catchup=True,
     max_active_runs=1,
     default_args={
@@ -54,6 +59,8 @@ def week4_m2026201206():
     @task
     def extract(ds=None) -> dict:
         """API-dən günün bütün səhifələrini çəkir, xam cavabı bronze-a yazır."""
+        import logging
+
         from src.config import Settings
         from src.extract import extract_day
         from src.logging_setup import setup_logging
@@ -61,26 +68,37 @@ def week4_m2026201206():
 
         settings = Settings.from_env()
         setup_logging(settings)
+        log = logging.getLogger("w4.pipeline")
         stats = RequestStats()
+        log.info("RUN başladı day=%s mənbə=airflow api=%s max_tries=%d",
+                 ds, settings.api_url, settings.max_tries)
         info = extract_day(ds, settings, stats)
         info["stats"] = stats.as_dict()
+        # Hesabatdakı rəqəmlər bu sətirdən oxunur (CLI ilə eyni format).
+        log.info(stats.log_line(ds))
         return info
 
     @task
     def transform(extract_info: dict) -> dict:
         """Bronze JSON → silver Parquet (tiplər, dublikatlar, validasiya)."""
         from src.config import Settings
+        from src.logging_setup import setup_logging
         from src.transform import transform_day
 
-        return transform_day(extract_info["day"], Settings.from_env())
+        settings = Settings.from_env()
+        setup_logging(settings)  # hər task ayrı prosesdir — log faylı hər birində açılır
+        return transform_day(extract_info["day"], settings)
 
     @task
     def load(transform_info: dict) -> dict:
         """Silver → gold cədvəli, (sensor, day) açarı ilə upsert."""
         from src.config import Settings
         from src.load import load_day
+        from src.logging_setup import setup_logging
 
-        return load_day(transform_info["day"], Settings.from_env())
+        settings = Settings.from_env()
+        setup_logging(settings)
+        return load_day(transform_info["day"], settings)
 
     load(transform(extract()))
 

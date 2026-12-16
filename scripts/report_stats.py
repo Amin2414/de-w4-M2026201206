@@ -19,7 +19,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR))
 
 from src.config import Settings  # noqa: E402
-from src.load import connect  # noqa: E402
+from src.load import connect_readonly  # noqa: E402
 
 METRIKA = re.compile(r"METRIKA day=(?P<day>[\d-]+) (?P<rest>.+)$")
 RUN_END = re.compile(r"RUN bitdi day=(?P<day>[\d-]+) .*duration_s=(?P<dur>[\d.]+)")
@@ -53,7 +53,7 @@ def gold_facts() -> dict:
     settings = Settings.from_env()
     if not Path(settings.db_path).exists():
         return {}
-    con = connect(settings)
+    con = connect_readonly(settings)
     try:
         total = con.execute("SELECT count(*) FROM gold_sensor_day").fetchone()[0]
         days = con.execute("SELECT count(DISTINCT day) FROM gold_sensor_day").fetchone()[0]

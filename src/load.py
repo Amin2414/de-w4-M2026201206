@@ -48,10 +48,22 @@ ON CONFLICT (sensor, day) DO UPDATE SET
 """
 
 
-def connect(settings: Settings) -> duckdb.DuckDBPyConnection:
-    con = duckdb.connect(settings.db_path)
-    con.execute(DDL)
+def connect(settings: Settings, read_only: bool = False) -> duckdb.DuckDBPyConnection:
+    """DuckDB bağlantısı.
+
+    DuckDB faylında eyni anda yalnız bir yazıcı ola bilər; hesabat və export
+    skriptləri ``read_only=True`` ilə açır ki, paralel işləyən pipeline-ı
+    bloklamasın (bu, real olaraq 11-07 run-ında baş verdi — bax DECISIONS).
+    """
+    con = duckdb.connect(settings.db_path, read_only=read_only)
+    if not read_only:
+        con.execute(DDL)
     return con
+
+
+def connect_readonly(settings: Settings) -> duckdb.DuckDBPyConnection:
+    return connect(settings, read_only=True)
+
 
 
 def count_day(con: duckdb.DuckDBPyConnection, day: str) -> int:

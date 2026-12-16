@@ -9,7 +9,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_DIR))
 
 from src.config import Settings  # noqa: E402
-from src.load import connect, count_total, export_csv  # noqa: E402
+from src.load import connect_readonly, export_csv  # noqa: E402
 
 
 def main() -> int:
@@ -17,7 +17,7 @@ def main() -> int:
     out = settings.data_dir / "gold_sensor_day.csv"
     total = export_csv(settings, str(out).replace("\\", "/"))
 
-    con = connect(settings)
+    con = connect_readonly(settings)
     try:
         rows = con.execute(
             """

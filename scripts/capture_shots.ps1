@@ -1,4 +1,4 @@
-# capture_shots.ps1 — terminal ekran görüntüləri (whoami + tarix + ID başlığı ilə).
+﻿# capture_shots.ps1 — terminal ekran görüntüləri (whoami + tarix + ID başlığı ilə).
 #
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_shots.ps1
 #   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_shots.ps1 -Filter git_log
@@ -65,29 +65,29 @@ $shots = @(
        api = $true;
        body = "python -u mock_api_w4.py 2026201206" }
 
-    @{ name = "03_api_kəşfi";      wait = 9;  desc = "1. API kəşfi: status kodları, başlıqlar, cavab quruluşu";
-       body = "1..10 | ForEach-Object { `$c = (curl.exe -s -o NUL -w '%{http_code}' 'http://localhost:8000/v1/readings?date=2026-11-01&page=1&per_page=20'); Write-Host ('sorgu ' + `$_.ToString().PadLeft(2) + ' -> ' + `$c) }; Write-Host ''; Write-Host '--- basliqlar (429 numunesi) ---'; curl.exe -s -D - -o NUL 'http://localhost:8000/v1/readings?date=2026-11-02&page=2&per_page=20'; Write-Host ''; python -c `"import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8000/v1/readings?date=2026-11-01&page=1&per_page=2')); print('city:',d['city'],'| items:',len(d['items'])); print(d['items'][0])`"" }
+    @{ name = "03_api_kesfi";      wait = 12; desc = "1. API kəşfi: status kodları, 429 başlığı, cavab quruluşu";
+       body = "1..12 | ForEach-Object { `$c = (curl.exe -s -o NUL -w '%{http_code}' 'http://localhost:8000/v1/readings?date=2026-11-01&page=1&per_page=20'); Write-Host ('sorgu ' + `$_.ToString().PadLeft(2) + ' -> ' + `$c) }; Write-Host ''; Write-Host '--- 429 cavabinin basliqlari ---'; `$tapildi = `$false; foreach (`$i in 1..100) { `$h = curl.exe -s -D - -o NUL 'http://localhost:8000/v1/readings?date=2026-11-02&page=2&per_page=20'; if (`$h -match '429') { `$h; `$tapildi = `$true; break } }; if (-not `$tapildi) { Write-Host '429 görünmədi' }; Write-Host ''; python -c `"import json,urllib.request; d=json.load(urllib.request.urlopen('http://localhost:8000/v1/readings?date=2026-11-01&page=1&per_page=2')); print('city:',d['city'],'| items:',len(d['items'])); print(d['items'][0])`"" }
 
     @{ name = "04_pipeline";       wait = 75; desc = "2-3. Extract → Transform → Load (bir gün)";
        body = "python -m src.pipeline 2026-11-01 | Select-Object -Last 12" }
 
     @{ name = "05_idempotentlik";  wait = 95; desc = "4. İdempotentlik: eyni gün 2 defe — COUNT deyishmir";
-       body = "python -m src.pipeline 2026-11-01 --repeat 2 | Select-Object -Last 16" }
+       body = "python -m src.pipeline 2026-11-01 --repeat 2 2>&1 | Select-String -Pattern 't.krar|LOAD day|gold'; Write-Host ''; Write-Host 'Yuxarida: eyni gun iki defe yazildi, before_total/after_total eyni qaldi.'" }
 
     @{ name = "06_gold_cedvel";    wait = 10; desc = "3. Gold cedvel: gün × sensor aqreqatı";
        body = "python scripts\export_gold.py" }
 
-    @{ name = "07_log_metrika";    wait = 9;  desc = "Log sübutu: METRIKA setirleri";
-       body = "Select-String -Path logs\pipeline.log -Pattern 'METRIKA' | ForEach-Object { `$_.Line }" }
+    @{ name = "07_log_metrika";    wait = 9;  desc = "Log sübutu: METRIKA setirleri (logs/pipeline.log)";
+       body = "python scripts\metrika_rows.py" }
 
     @{ name = "08_hesabat";        wait = 9;  desc = "6. Hesabat reqemleri — logdan avtomatik";
        body = "python scripts\report_stats.py" }
 
-    @{ name = "09_airflow_dags";   wait = 40; desc = "5. Airflow: DAG siyahisi (week4_...)";
-       body = "wsl -d Ubuntu -- bash -lc `"source ~/airflow-venv/bin/activate; export AIRFLOW_HOME=~/airflow; export AIRFLOW__CORE__DAGS_FOLDER=/mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/dags; airflow dags list | head -5; echo; airflow dags list-runs -d week4_M2026201206 | head -12`"" }
+    @{ name = "09_airflow_dags";   wait = 45; desc = "5. Airflow: DAG siyahisi ve 7 backfill run-i (hamisi success)";
+       body = "wsl -d Ubuntu -u root -- bash /mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/scripts/airflow_status.sh" }
 
-    @{ name = "10_airflow_log";    wait = 40; desc = "5. Airflow task logu — idempotent yükleme";
-       body = "wsl -d Ubuntu -- bash -lc `"source ~/airflow-venv/bin/activate; export AIRFLOW_HOME=~/airflow; airflow tasks states-for-dag-run week4_M2026201206 manual__2026-11-03T00:00:00+00:00 2>/dev/null | head -10; echo; grep -E 'LOAD|METRIKA' /mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/logs/pipeline.log | tail -6`"" }
+    @{ name = "10_airflow_log";    wait = 45; desc = "5. Bir DAG run-inin task statuslari ve log setirleri";
+       body = "wsl -d Ubuntu -u root -- bash /mnt/c/Users/Amin/Desktop/hefte4/de-w4-M2026201206/scripts/airflow_task_status.sh" }
 
     @{ name = "11_git_log";        wait = 7;  desc = "Git prosesi — commit tarixçesi";
        body = "git log --oneline; Write-Host ''; git status --short; Write-Host '(boş = her şey commit olunub)'" }
@@ -120,6 +120,8 @@ foreach ($shot in $shots) {
 `$Host.UI.RawUI.WindowTitle = '$title'
 chcp 65001 > `$null
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+`$env:PYTHONIOENCODING = 'utf-8'
+`$env:PYTHONUTF8 = '1'
 Clear-Host
 Write-Host ('whoami : ' + (whoami) + '   |   ' + (Get-Date -Format 'dd.MM.yyyy HH:mm:ss') + '   |   ID: M2026201206 · qrup: M656a2')
 Write-Host ('mövzu  : $($shot.desc)')

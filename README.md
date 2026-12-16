@@ -60,21 +60,30 @@ $env:W4_MAX_TRIES = "3"; $env:W4_TIMEOUT = "2"; python -m src.pipeline 2026-11-0
 
 ## Airflow
 
-DAG: `dags/week4_M2026201206.py` → `week4_M2026201206` (`@daily`, `catchup`, TaskFlow,
-`retries=2`, `ds` istifadə olunur). Backfill:
+DAG: `dags/week4_M2026201206.py` → `week4_M2026201206` (`@daily`, `catchup`,
+`start_date=2026-11-01`, `end_date=2026-11-07`, TaskFlow, `retries=2`, `ds` istifadə olunur).
+Backfill:
 
 ```bash
 airflow backfill create --dag-id week4_M2026201206 --from-date 2026-11-01 --to-date 2026-11-07
 ```
 
-Quraşdırma addımları: [`docs/airflow_qurasdirma.md`](docs/airflow_qurasdirma.md).
+Airflow bu maşında **WSL2 (Ubuntu)** içində işləyir — native Windows-da `fcntl`/`os.fork()`
+olmadığı üçün task icra etmir (`DECISIONS.md` §6). Quraşdırma addımları:
+[`docs/airflow_qurasdirma.md`](docs/airflow_qurasdirma.md), avtomatik skriptlər:
+`scripts/wsl_airflow_setup.sh`, `scripts/wsl_backfill.sh`,
+`scripts/airflow_status.sh`, `scripts/airflow_task_status.sh`.
 
 ## Nəticələr (qısa)
 
 | | |
 |---|---|
 | Backfill dövrü | 2026-11-01 … 2026-11-07 (7 gün) |
+| İcra (run) sayı | **15** = 8 CLI + 7 Airflow backfill |
+| Cəmi HTTP sorğu | **125** (105×200, 8×429, 12×503) |
+| Təkrar cəhd | **20**; ən uzun gözləmə **2.95 san** (2026-11-02) |
 | Gold sətir | **35** = 7 gün × 5 sensor |
+| PM2.5 həddini (>35) ən çox aşan | **S22-2 / 2026-11-01** — 11 saat (maks 55.6) |
 | İdempotentlik | eyni gün 2 dəfə → `COUNT(*)` **5 → 5** |
 | Ətraflı rəqəmlər | [`REPORT.md`](REPORT.md) — mənbə: [`logs/pipeline.log`](logs/pipeline.log) |
 
@@ -89,7 +98,8 @@ src/load.py            DuckDB, ON CONFLICT upsert
 src/pipeline.py        run(day) + CLI
 src/metrics.py         sorğu sayğacları (METRIKA log sətri)
 dags/week4_M2026201206.py   Airflow DAG
-scripts/               hesabat, gold export, ekran görüntüləri
+scripts/               hesabat (report_stats.py, metrika_rows.py), gold export (export_gold.py),
+                       selftest.py, retry_tenacity.py, capture_shots.ps1, WSL/Airflow skriptləri
 logs/pipeline.log      sübut: bütün run-ların logu
 reports/               ölçmə nəticələri (logdan generasiya olunur)
 screenshots/           ekran görüntüləri

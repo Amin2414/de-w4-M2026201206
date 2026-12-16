@@ -103,9 +103,10 @@ def main() -> int:
     for day in sorted(per_day):
         rs = per_day[day]
         t = sum_keys(rs, keys)
+        day_max = max(r["max_wait_s"] for r in rs)
         lines.append(
             f"| {day} | {len(rs)} | {t['requests']} | {t['http200']} | {t['http429']} | "
-            f"{t['http503']} | {t['retries']} | {t['pages']} | {t['max_wait_s']:.2f} |"
+            f"{t['http503']} | {t['retries']} | {t['pages']} | {day_max:.2f} |"
         )
     lines.append(
         f"| **Cəmi** | **{len(runs)}** | **{totals['requests']}** | **{totals['http200']}** | "
@@ -147,8 +148,9 @@ def main() -> int:
     for day in sorted(per_day):
         rs = per_day[day]
         t = sum_keys(rs, keys)
+        day_max = max(r["max_wait_s"] for r in rs)
         print(f"{day}  {len(rs):>3}  {t['requests']:>5}  {t['http200']:>3}  {t['http429']:>3}  "
-              f"{t['http503']:>3}  {t['retries']:>6}  {t['pages']:>7}  {t['max_wait_s']:>10.2f}")
+              f"{t['http503']:>3}  {t['retries']:>6}  {t['pages']:>7}  {day_max:>10.2f}")
     print(f"{'CƏMİ':<10}  {len(runs):>3}  {totals['requests']:>5}  {totals['http200']:>3}  "
           f"{totals['http429']:>3}  {totals['http503']:>3}  {totals['retries']:>6}  "
           f"{totals['pages']:>7}  {max_wait:>10.2f}")

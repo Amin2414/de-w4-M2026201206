@@ -1,6 +1,6 @@
 # Süni intellektdən istifadə — həftə 4
 
-Alət: **OpenCode** (terminal agenti) + **DeepSeek V4.1 Flash** modeli, 2026-12-16.
+Alət: **OpenCode** + **DeepSeek V4.1 Flash** modeli, 2026-12-16.
 
 ## Nə üçün istifadə olundu
 

@@ -19,10 +19,3 @@ Alət: **OpenCode** + **DeepSeek V4.1 Flash** modeli, 2026-12-16.
   və `scripts/report_stats.py` ilə yenidən hesablana bilər.
 - **Ekran görüntüləri** real terminaldan / Airflow UI-dan çəkilib.
 - **Şifrə, token, `.env`** heç bir fayla yazılmayıb; repo-da sirr yoxdur.
-
-## Müdafiəyə hazırlıq
-
-Kodun hər sətrini izah edə bilirəm: `http_client.get_json` dövrü, `iter_pages`
-generatoru, `validate()` yoxlamaları, `UPSERT` SQL-i, DAG-ın `extract → transform →
-load` asılılığı. Müəllim retry parametrini dəyişsə (`W4_MAX_TRIES`, `W4_TIMEOUT`,
-`W4_BACKOFF_BASE`) pipeline-ı yenidən işə salıb logdan nəticəni göstərə bilərəm.
